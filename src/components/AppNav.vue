@@ -287,17 +287,16 @@ const toggleTheme = () => {
 .mobile-only { display: none; }
 
 @media (max-width: 768px) {
+  .desktop-only { display: none !important; }
+  .mobile-only { display: flex !important; align-items: center; gap: 10px; }
   .nav-wrapper {
     top: 12px;
     width: calc(100% - 24px);
   }
-  .desktop-only { display: none !important; }
-  .mobile-only { display: flex !important; align-items: center; gap: 10px; }
   .navbar {
     gap: 0;
     justify-content: space-between;
     padding: 8px 14px;
-    border-radius: 100px;
   }
 }
 </style>
