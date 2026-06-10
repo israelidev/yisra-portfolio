@@ -107,7 +107,7 @@ const toggleTheme = () => {
 
 @media (max-width: 768px) {
   .nav-wrapper {
-    top: 16px;
+    top: 13px;
   }
 }
 .navbar {
