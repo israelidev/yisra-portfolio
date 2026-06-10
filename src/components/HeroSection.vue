@@ -91,18 +91,19 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import characterImg from 'src/assets/intropic.png'
 
-const particleCanvas = ref(null)
-let animationId = null
-
-
 const isMobile = ref(window.innerWidth <= 1023)
 const handleResize = () => {
   isMobile.value = window.innerWidth <= 1023
 }
-window.addEventListener('resize', handleResize)
+
+const particleCanvas = ref(null)
+let animationId = null
 
 onMounted(() => {
+  window.addEventListener('resize', handleResize)
+
   const canvas = particleCanvas.value
+  if (!canvas) return
   const ctx = canvas.getContext('2d')
 
   canvas.width = window.innerWidth
@@ -110,7 +111,6 @@ onMounted(() => {
 
   const particles = []
   const count = 60
-
   const colors = [
     'rgba(232, 212, 77, 0.6)',
     'rgba(255, 255, 255, 0.4)',
@@ -170,7 +170,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   cancelAnimationFrame(animationId)
-  window.removeEventListener('resize', handleResize) // add this line
+  window.removeEventListener('resize', handleResize)
 })
 </script>
 
