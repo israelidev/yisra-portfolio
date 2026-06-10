@@ -104,6 +104,12 @@ const toggleTheme = () => {
   width: calc(100% - 32px);
   max-width: 900px;
 }
+
+@media (max-width: 768px) {
+  .nav-wrapper {
+    top: 16px;
+  }
+}
 .navbar {
   display: flex;
   align-items: center;

@@ -365,6 +365,7 @@ onUnmounted(() => {
   position: relative;
   min-height: 100vh;
   z-index: 2;
+  padding-top: 100px;
 }
 
 .mobile-desc {
