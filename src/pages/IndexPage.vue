@@ -26,4 +26,4 @@ import ContactSection from 'src/components/ContactSection.vue'
 
 const siteReady = ref(false)
 
-</script>
+</script> 
