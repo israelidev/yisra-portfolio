@@ -60,7 +60,7 @@
     <div class="hero-mobile column items-center" v-if="isMobile">
 
       <!-- TOP TEXT -->
-      <div class="column items-center text-center q-pt-xl q-px-lg">
+      <div class="column items-center text-center q-px-lg" style="padding-top: 140px;">
         <div class="hero-role-tag">Frontend Developer</div>
         <p class="mobile-desc q-mt-sm">
           I build <strong>fast, beautiful</strong> web interfaces that users love. From pixel-perfect UI to smooth interactions — that's my craft.

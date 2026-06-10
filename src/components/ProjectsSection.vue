@@ -14,8 +14,8 @@
           <div class="row items-center justify-between">
             <div class="proj-num">001</div>
             <div class="row q-gutter-xs">
-              <a href="#" class="proj-link" target="_blank">Live ↗</a>
-              <a href="#" class="proj-link" target="_blank">GitHub ↗</a>
+              <a href="#" class="proj-link" target="_blank">Live </a>
+              <a href="#" class="proj-link" target="_blank">GitHub </a>
             </div>
           </div>
           <div class="proj-type">Web App</div>
@@ -36,8 +36,8 @@
           <div class="row items-center justify-between">
             <div class="proj-num">002</div>
             <div class="row q-gutter-xs">
-              <a href="https://israelidev.github.io/ALT-Canada-training-language/fr/index.html" class="proj-link" target="_blank">Live ↗</a>
-              <a href="https://github.com/israelidev/ALT-Canada-training-language" class="proj-link" target="_blank">GitHub ↗</a>
+              <a href="https://israelidev.github.io/ALT-Canada-training-language/fr/index.html" class="proj-link" target="_blank">Live </a>
+              <a href="https://github.com/israelidev/ALT-Canada-training-language" class="proj-link" target="_blank">GitHub </a>
             </div>
           </div>
           <div class="proj-type">E-learning</div>
@@ -57,8 +57,8 @@
           <div class="row items-center justify-between">
             <div class="proj-num">003</div>
             <div class="row q-gutter-xs">
-              <a href="https://israelidev.github.io/RITA-SALON/" class="proj-link" target="_blank">Live ↗</a>
-              <a href="#" class="proj-link" target="_blank">GitHub ↗</a>
+              <a href="https://israelidev.github.io/RITA-SALON/" class="proj-link" target="_blank">Live </a>
+              <a href="#" class="proj-link" target="_blank">GitHub </a>
             </div>
           </div>
           <div class="proj-type">Web App</div>
@@ -78,8 +78,8 @@
           <div class="row items-center justify-between">
             <div class="proj-num">004</div>
             <div class="row q-gutter-xs">
-              <a href="https://aurex-website-git-main-israelidevs-projects.vercel.app/#/" class="proj-link" target="_blank">Live ↗</a>
-              <a href="#" class="proj-link" target="_blank">GitHub ↗</a>
+              <a href="https://aurex-website-git-main-israelidevs-projects.vercel.app/#/" class="proj-link" target="_blank">Live </a>
+              <a href="#" class="proj-link" target="_blank">GitHub </a>
             </div>
           </div>
           <div class="proj-type">E-commerce</div>
@@ -99,8 +99,8 @@
           <div class="row items-center justify-between">
             <div class="proj-num">005</div>
             <div class="row q-gutter-xs">
-              <a href="#" class="proj-link" target="_blank">Live ↗</a>
-              <a href="#" class="proj-link" target="_blank">GitHub ↗</a>
+              <a href="#" class="proj-link" target="_blank">Live </a>
+              <a href="#" class="proj-link" target="_blank">GitHub </a>
             </div>
           </div>
           <div class="proj-type">Open Source</div>
@@ -189,6 +189,9 @@
   transition: background 0.2s;
 }
 .proj-link:hover { background: rgba(232,212,77,0.1); }
+.proj-link::after {
+  content: ' \2197\FE0E';
+}
 .proj-type {
   font-size: 14px;
   letter-spacing: 0.18em;

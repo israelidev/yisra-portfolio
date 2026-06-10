@@ -21,7 +21,7 @@
               <div class="link-label">Email</div>
               <div class="link-val">eisrael062@gmail.com</div>
             </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-arrow">↗︎</span>
           </a>
 
           <a href="https://instagram.com/yisradev" target="_blank" class="contact-link">
@@ -30,7 +30,7 @@
               <div class="link-label">Instagram</div>
               <div class="link-val">@yisradev</div>
             </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-arrow">↗︎</span>
           </a>
 
           <a href="https://github.com/israelidev" target="_blank" class="contact-link">
@@ -39,7 +39,7 @@
               <div class="link-label">GitHub</div>
               <div class="link-val">github.com/israelidev</div>
             </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-arrow">↗︎</span>
           </a>
 
           <a href="https://linkedin.com/in/israelidev" target="_blank" class="contact-link">
@@ -48,14 +48,14 @@
               <div class="link-label">LinkedIn</div>
               <div class="link-val">linkedin.com/in/israelidev</div>
             </div>
-            <span class="link-arrow">↗</span>
+            <span class="link-arrow">↗︎</span>
           </a>
         </div>
       </div>
 
       <!-- RIGHT — FORM -->
       <div class="col-12 col-md-7">
-        <form class="contact-form" @submit.prevent="handleSubmit">
+        <div class="contact-form">
 
           <div class="row q-col-gutter-md">
             <div class="col-12 col-sm-6">
@@ -87,7 +87,7 @@
             ></textarea>
           </div>
 
-          <button type="submit" class="submit-btn" :class="{ sending: sending }">
+          <button class="submit-btn" :class="{ sending: sending }" :disabled="sending" @click="handleSubmit">
             {{ sending ? 'Sending...' : 'Send message →' }}
           </button>
 
@@ -95,7 +95,11 @@
             ✓ Message sent! I'll get back to you soon.
           </div>
 
-        </form>
+          <div v-if="error" class="error-msg">
+            ✗ Something went wrong. Please try again or email me directly.
+          </div>
+
+        </div>
       </div>
 
     </div>
@@ -112,9 +116,15 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
+import emailjs from '@emailjs/browser'
+
+const SERVICE_ID  = 'service_76n8mbr'
+const TEMPLATE_ID = 'template_x0uvi93'
+const PUBLIC_KEY  = 'byIim1E41HUgxlzaf'
 
 const sending = ref(false)
-const sent = ref(false)
+const sent    = ref(false)
+const error   = ref(false)
 
 const form = reactive({
   name: '',
@@ -124,17 +134,46 @@ const form = reactive({
 })
 
 const handleSubmit = async () => {
+  if (!form.name || !form.email || !form.message) return
+
   sending.value = true
-  await new Promise(resolve => setTimeout(resolve, 1500))
-  sending.value = false
-  sent.value = true
-  form.name = ''
-  form.email = ''
-  form.subject = ''
-  form.message = ''
-  setTimeout(() => { sent.value = false }, 4000)
+  error.value   = false
+  sent.value    = false
+
+  try {
+    await emailjs.send(
+      SERVICE_ID,
+      TEMPLATE_ID,
+      {
+        from_name:  form.name,
+        from_email: form.email,
+        subject:    form.subject || 'No subject',
+        message:    form.message,
+        date:       new Date().toLocaleDateString(),
+        time:       new Date().toLocaleTimeString(),
+      },
+      PUBLIC_KEY
+    )
+
+    sent.value    = true
+    form.name     = ''
+    form.email    = ''
+    form.subject  = ''
+    form.message  = ''
+
+    setTimeout(() => { sent.value = false }, 5000)
+
+  } catch (err) {
+    console.error('EmailJS error:', err)
+    error.value = true
+    setTimeout(() => { error.value = false }, 5000)
+
+  } finally {
+    sending.value = false
+  }
 }
 </script>
+
 <style scoped>
 .contact {
   padding: 100px clamp(24px, 8vw, 120px) 60px;
@@ -146,7 +185,7 @@ const handleSubmit = async () => {
 }
 .contact-header { margin-bottom: 64px; }
 .section-tag {
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
@@ -165,7 +204,7 @@ const handleSubmit = async () => {
 }
 .section-title .accent { color: var(--accent); }
 .contact-intro {
-  font-size: 20px;
+  font-size: 18px;
   color: var(--text-secondary);
   line-height: 1.85;
   font-family: 'Manrope', sans-serif;
@@ -218,6 +257,7 @@ const handleSubmit = async () => {
   font-size: 18px;
   color: var(--text-muted);
   margin-left: auto;
+  font-family: sans-serif;
   transition: color 0.2s, transform 0.2s;
 }
 .contact-link:hover .link-arrow {
@@ -288,6 +328,16 @@ const handleSubmit = async () => {
   padding: 14px 20px;
   background: rgba(76,175,130,0.1);
   border: 1px solid rgba(76,175,130,0.25);
+  border-radius: 12px;
+}
+.error-msg {
+  font-size: 15px;
+  color: #F38BA8;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  padding: 14px 20px;
+  background: rgba(243,139,168,0.1);
+  border: 1px solid rgba(243,139,168,0.25);
   border-radius: 12px;
 }
 .footer {

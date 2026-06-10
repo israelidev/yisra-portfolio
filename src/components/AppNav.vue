@@ -97,7 +97,7 @@ const toggleTheme = () => {
 <style scoped>
 .nav-wrapper {
   position: fixed;
-  top: 16px;
+  top: 80px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
