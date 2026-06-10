@@ -4,8 +4,8 @@
     <!-- PARTICLES -->
     <canvas ref="particleCanvas" class="particle-canvas"></canvas>
 
-    <!-- DESKTOP LAYOUT -->
-    <div class="hero-desktop gt-sm">
+  <!-- DESKTOP LAYOUT -->
+<div class="hero-desktop" v-if="!isMobile">
 
       <!-- SOCIAL SIDEBAR -->
       <div class="social-sidebar">
@@ -57,7 +57,7 @@
     </div>
 
     <!-- MOBILE LAYOUT -->
-    <div class="hero-mobile lt-md column items-center">
+    <div class="hero-mobile column items-center" v-if="isMobile">
 
       <!-- TOP TEXT -->
       <div class="column items-center text-center q-pt-xl q-px-lg">
@@ -93,6 +93,13 @@ import characterImg from 'src/assets/intropic.png'
 
 const particleCanvas = ref(null)
 let animationId = null
+
+
+const isMobile = ref(window.innerWidth <= 1023)
+const handleResize = () => {
+  isMobile.value = window.innerWidth <= 1023
+}
+window.addEventListener('resize', handleResize)
 
 onMounted(() => {
   const canvas = particleCanvas.value
@@ -163,6 +170,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   cancelAnimationFrame(animationId)
+  window.removeEventListener('resize', handleResize) // add this line
 })
 </script>
 
