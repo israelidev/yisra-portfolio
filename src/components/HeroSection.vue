@@ -388,18 +388,4 @@ onUnmounted(() => {
   filter: drop-shadow(0 20px 60px rgba(0,0,0,0.4));
 }
 
-/* Hide mobile on desktop */
-.hero-mobile {
-  display: none;
-}
-
-/* Hide desktop on mobile, show mobile */
-@media (max-width: 1023px) {
-  .hero-desktop {
-    display: none !important;
-  }
-  .hero-mobile {
-    display: flex !important;
-  }
-}
 </style>
