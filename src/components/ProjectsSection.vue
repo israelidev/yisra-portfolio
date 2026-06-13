@@ -78,7 +78,7 @@
           <div class="row items-center justify-between">
             <div class="proj-num">004</div>
             <div class="row q-gutter-xs">
-              <a href="https://aurex-website-git-main-israelidevs-projects.vercel.app/#/" class="proj-link" target="_blank">Live </a>
+              <a href="https://aurex-website-gamma.vercel.app/" class="proj-link" target="_blank">Live </a>
               <a href="#" class="proj-link" target="_blank">GitHub </a>
             </div>
           </div>
