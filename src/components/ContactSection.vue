@@ -118,7 +118,7 @@
 import { ref, reactive } from 'vue'
 import emailjs from '@emailjs/browser'
 
-const SERVICE_ID  = 'service_76n8mbr'
+const SERVICE_ID  = 'service_1a1o3eh'
 const TEMPLATE_ID = 'template_x0uvi93'
 const PUBLIC_KEY  = 'byIim1E41HUgxlzaf'
 
