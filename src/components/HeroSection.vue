@@ -1,12 +1,10 @@
 <template>
   <section class="hero">
-
     <!-- PARTICLES -->
     <canvas ref="particleCanvas" class="particle-canvas"></canvas>
 
-  <!-- DESKTOP LAYOUT -->
-<div class="hero-desktop" v-if="!isMobile">
-
+    <!-- DESKTOP LAYOUT -->
+    <div class="hero-desktop" v-if="!isMobile">
       <!-- SOCIAL SIDEBAR -->
       <div class="social-sidebar">
         <a class="social-icon" href="https://instagram.com/yisradev" target="_blank">
@@ -37,15 +35,20 @@
       <!-- LEFT TEXT -->
       <div class="hero-left-text">
         <div class="hero-role-tag">Frontend Developer</div>
-        <p>I build <strong>fast, beautiful</strong> web interfaces that users love. From pixel-perfect UI to smooth interactions — that's my craft.</p>
+        <p>
+          I build <strong>fast, beautiful</strong> web interfaces that users love. From
+          pixel-perfect UI to smooth interactions — that's my craft.
+        </p>
       </div>
 
       <!-- RIGHT TEXT + CV -->
       <div class="hero-right-text">
-        <p>Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases. Building products end-to-end is the goal.</p>
-        <a class="cv-btn" href="/public/cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf">
-          Download CV ↓
-        </a>
+        <p>
+          Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases.
+          Building products end-to-end is the goal.
+        </p>
+        <a class="cv-btn" href="public\cv\Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
+          Download CV ↓ </a>
       </div>
 
       <!-- SCROLL HINT -->
@@ -53,17 +56,16 @@
         <div class="scroll-line"></div>
         <span>scroll</span>
       </div>
-
     </div>
 
     <!-- MOBILE LAYOUT -->
     <div class="hero-mobile column items-center" v-if="isMobile">
-
       <!-- TOP TEXT -->
-      <div class="column items-center text-center q-px-lg" style="padding-top: 100px;">
+      <div class="column items-center text-center q-px-lg" style="padding-top: 100px">
         <div class="hero-role-tag">Frontend Developer</div>
         <p class="mobile-desc q-mt-sm">
-          I build <strong>fast, beautiful</strong> web interfaces that users love. From pixel-perfect UI to smooth interactions — that's my craft.
+          I build <strong>fast, beautiful</strong> web interfaces that users love. From
+          pixel-perfect UI to smooth interactions — that's my craft.
         </p>
       </div>
 
@@ -75,15 +77,13 @@
       <!-- BOTTOM TEXT + CV -->
       <div class="column items-center text-center q-px-lg q-pb-xl">
         <p class="mobile-desc">
-          Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases. Building products end-to-end is the goal.
+          Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases.
+          Building products end-to-end is the goal.
         </p>
-        <a class="cv-btn q-mt-md" href="/src/assets/Israel_d_CV.pdf" download>
-          Download CV ↓
-        </a>
+        <a class="cv-btn q-mt-md" href="public\cv\Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
+          Download CV ↓ </a>
       </div>
-
     </div>
-
   </section>
 </template>
 
@@ -128,13 +128,13 @@ onMounted(() => {
       speedY: (Math.random() - 0.5) * 0.4,
       opacity: Math.random(),
       opacitySpeed: Math.random() * 0.01 + 0.003,
-      growing: Math.random() > 0.5
+      growing: Math.random() > 0.5,
     })
   }
 
   const animate = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    particles.forEach(p => {
+    particles.forEach((p) => {
       p.x += p.speedX
       p.y += p.speedY
       if (p.x < 0) p.x = canvas.width
@@ -204,7 +204,8 @@ onUnmounted(() => {
 
 .bg-name {
   position: absolute;
-  top: 50%; left: 50%;
+  top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
   line-height: 0.88;
@@ -216,21 +217,21 @@ onUnmounted(() => {
   display: block;
   font-size: clamp(100px, 16vw, 220px);
   font-weight: 800;
-  color: rgba(245,240,232,0.18);
+  color: rgba(245, 240, 232, 0.18);
   letter-spacing: -2px;
   font-family: 'Manrope', sans-serif;
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px rgba(245,240,232,0.25);
+  -webkit-text-stroke: 1.5px rgba(245, 240, 232, 0.25);
 }
 .bg-name-last {
   display: block;
   font-size: clamp(80px, 14vw, 190px);
   font-weight: 800;
-  color: rgba(245,240,232,0.18);
+  color: rgba(245, 240, 232, 0.18);
   letter-spacing: -2px;
   font-family: 'Manrope', sans-serif;
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px rgba(245,240,232,0.25);
+  -webkit-text-stroke: 1.5px rgba(245, 240, 232, 0.25);
 }
 
 .character-wrap {
@@ -245,12 +246,13 @@ onUnmounted(() => {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 60px rgba(0,0,0,0.4));
+  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.4));
 }
 
 .social-sidebar {
   position: absolute;
-  right: 28px; top: 50%;
+  right: 28px;
+  top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -258,18 +260,25 @@ onUnmounted(() => {
   z-index: 10;
 }
 .social-icon {
-  width: 42px; height: 42px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
   color: var(--text-primary);
   font-size: 18px;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 .social-icon:hover {
-  background: rgba(232,212,77,0.15);
+  background: rgba(232, 212, 77, 0.15);
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -297,7 +306,10 @@ onUnmounted(() => {
   font-weight: 600;
   font-family: 'Manrope', sans-serif;
 }
-.hero-left-text strong { color: var(--text-primary); font-weight: 700; }
+.hero-left-text strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
 
 .hero-right-text {
   position: absolute;
@@ -315,7 +327,10 @@ onUnmounted(() => {
   margin-bottom: 20px;
   font-family: 'Manrope', sans-serif;
 }
-.hero-right-text strong { color: var(--text-primary); font-weight: 700; }
+.hero-right-text strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
 
 .cv-btn {
   display: inline-flex;
@@ -331,13 +346,19 @@ onUnmounted(() => {
   cursor: pointer;
   font-family: 'Manrope', sans-serif;
   text-decoration: none;
-  transition: transform 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
-.cv-btn:hover { transform: translateY(-2px); background: #fff; }
+.cv-btn:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
 
 .scroll-hint {
   position: absolute;
-  bottom: 24px; left: 50%;
+  bottom: 24px;
+  left: 50%;
   transform: translateX(-50%);
   z-index: 10;
   display: flex;
@@ -351,13 +372,21 @@ onUnmounted(() => {
   font-family: 'Manrope', sans-serif;
 }
 .scroll-line {
-  width: 1px; height: 40px;
+  width: 1px;
+  height: 40px;
   background: var(--border);
   animation: scrollpulse 2s ease infinite;
 }
 @keyframes scrollpulse {
-  0%,100% { opacity: 0.2; transform: scaleY(1); }
-  50%      { opacity: 0.6; transform: scaleY(0.6); }
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleY(0.6);
+  }
 }
 
 /* ── MOBILE ── */
@@ -375,7 +404,10 @@ onUnmounted(() => {
   font-family: 'Manrope', sans-serif;
   font-weight: 400;
 }
-.mobile-desc strong { color: var(--text-primary); font-weight: 700; }
+.mobile-desc strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
 
 .mobile-character-wrap {
   width: clamp(220px, 70vw, 320px);
@@ -386,7 +418,6 @@ onUnmounted(() => {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 60px rgba(0,0,0,0.4));
+  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.4));
 }
-
 </style>
