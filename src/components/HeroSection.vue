@@ -43,7 +43,7 @@
       <!-- RIGHT TEXT + CV -->
       <div class="hero-right-text">
         <p>Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases. Building products end-to-end is the goal.</p>
-        <a class="cv-btn" href="/src/assets/Israel_d_CV.pdf" download>
+        <a class="cv-btn" href="/public/cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf">
           Download CV ↓
         </a>
       </div>
