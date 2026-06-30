@@ -47,7 +47,7 @@
           Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases.
           Building products end-to-end is the goal.
         </p>
-        <a class="cv-btn" href="public\cv\Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
+        <a class="cv-btn" href=" /cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
           Download CV ↓ </a>
       </div>
 
@@ -80,7 +80,7 @@
           Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases.
           Building products end-to-end is the goal.
         </p>
-        <a class="cv-btn q-mt-md" href="public\cv\Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
+        <a class="cv-btn q-mt-md" href=" /cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
           Download CV ↓ </a>
       </div>
     </div>
