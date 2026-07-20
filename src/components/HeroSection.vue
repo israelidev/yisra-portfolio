@@ -22,18 +22,18 @@
       </div>
 
       <!-- BIG BACKGROUND NAME -->
-      <div class="bg-name">
+      <div class="bg-name  hero-stagger">
         <span class="bg-name-first">Israel</span>
         <span class="bg-name-last">D'oliveira</span>
       </div>
 
       <!-- 3D CHARACTER -->
-      <div class="character-wrap">
+      <div class="character-wrap hero-stagger reveal reveal-delay-4">
         <img :src="characterImg" alt="Israel 3D character" class="character-img" />
       </div>
 
       <!-- LEFT TEXT -->
-      <div class="hero-left-text">
+      <div class="hero-left-text hero-stagger reveal">
         <div class="hero-role-tag">Frontend Developer</div>
         <p>
           I build <strong>fast, beautiful</strong> web interfaces that users love. From
@@ -42,12 +42,12 @@
       </div>
 
       <!-- RIGHT TEXT + CV -->
-      <div class="hero-right-text">
+      <div class="hero-right-text hero-stagger reveal reveal-delay-3">
         <p>
           Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases.
           Building products end-to-end is the goal.
         </p>
-        <a class="cv-btn" href=" /cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
+        <a class="cv-btn" href="/cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
           Download CV ↓ </a>
       </div>
 
@@ -61,7 +61,7 @@
     <!-- MOBILE LAYOUT -->
     <div class="hero-mobile column items-center" v-if="isMobile">
       <!-- TOP TEXT -->
-      <div class="column items-center text-center q-px-lg" style="padding-top: 100px">
+      <div class="column items-center text-center q-px-lg" style="padding-top: 70px">
         <div class="hero-role-tag">Frontend Developer</div>
         <p class="mobile-desc q-mt-sm">
           I build <strong>fast, beautiful</strong> web interfaces that users love. From
@@ -80,7 +80,7 @@
           Currently leveling up into <strong>fullstack</strong> — Node.js, APIs & databases.
           Building products end-to-end is the goal.
         </p>
-        <a class="cv-btn q-mt-md" href=" /cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
+        <a class="cv-btn q-mt-md" href="/cv/Israel_d_CV.pdf" download="Israel_d_CV.pdf"> 
           Download CV ↓ </a>
       </div>
     </div>
@@ -166,6 +166,14 @@ onMounted(() => {
     canvas.width = window.innerWidth
     canvas.height = window.innerHeight
   })
+
+  // stagger hero elements
+  const elements = document.querySelectorAll('.hero-stagger')
+  elements.forEach((el, i) => {
+    setTimeout(() => {
+      el.classList.add('visible')
+    }, 300 + (i * 200))
+  })
 })
 
 onUnmounted(() => {
@@ -191,6 +199,16 @@ onUnmounted(() => {
   z-index: 0;
   pointer-events: none;
 }
+
+/*herostagger animation*/
+.hero-stagger {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.hero-stagger.visible {
+  opacity: 1;
+}
+
 
 /* ── DESKTOP ── */
 .hero-desktop {
